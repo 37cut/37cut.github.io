@@ -14,7 +14,7 @@ function init() {
     img.style.bottom = '8px';
 
     img.style.height = '72vh';
-    img.style.opacity = '0.6';
+    img.style.opacity = '1';
 
     if (!mobile) {
         document.body.style.maxWidth = '1024px';
@@ -27,7 +27,7 @@ function init() {
     else {
         document.documentElement.style.zoom = "75%";
         img.style.height = '85vh';
-        img.style.opacity = '0.4';
+        img.style.opacity = '0.6';
     }
 
     Array.from(details).forEach(details => {
