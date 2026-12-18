@@ -13,7 +13,7 @@ function init() {
     img.style.right = '8px';
     img.style.bottom = '8px';
 
-    img.style.height = '85vh';
+    img.style.height = '75vh';
     img.style.opacity = '0.8';
 
     if (!mobile) {
@@ -26,6 +26,7 @@ function init() {
     
     else {
         document.documentElement.style.zoom = "75%";
+        img.style.height = '85vh';
     }
 
     Array.from(details).forEach(details => {
