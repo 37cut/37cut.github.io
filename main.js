@@ -45,6 +45,9 @@ function init() {
         document.body.style.maxWidth = '1024px';
         document.body.style.marginInline = 'auto';
         document.body.style.paddingInline = '8px';
+
+        img.style.right =
+            getComputedStyle(document.body).marginRight;
     }
     
     else {
