@@ -32,28 +32,31 @@ function setimageAnimation(img) {
 
 }
 
-function init() {
-    const img = document.createElement('img');
+function landscapeUI(img) {
+    document.body.style.maxWidth = '1024px';
+    document.body.style.marginInline = 'auto';
+    document.body.style.paddingInline = '8px';
+
+    img.style.right =
+        getComputedStyle(document.body).marginRight;
     
+}
+
+function portraitUI(img) {
+    document.documentElement.style.zoom = "75%";
+    img.style.height = '85vh';
+
+}
+
+
+function init() {
+    const img = document.createElement('img');   
     const mobile = /Mobile|Android|iPhone/i.test(navigator.userAgent);
 
     setimageProperties(img)
     setimageAnimation(img)
 
-    
-    if (!mobile) {
-        document.body.style.maxWidth = '1024px';
-        document.body.style.marginInline = 'auto';
-        document.body.style.paddingInline = '8px';
-
-        img.style.right =
-            getComputedStyle(document.body).marginRight;
-    }
-    
-    else {
-        document.documentElement.style.zoom = "75%";
-        img.style.height = '85vh';
-    }
+    mobile ? portraitUI(img) : landscapeUI(img)
 
     window.onresize = function () {
         img.style.right =
