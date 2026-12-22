@@ -20,8 +20,6 @@ function init() {
         document.body.style.maxWidth = '1024px';
         document.body.style.marginInline = 'auto';
         document.body.style.paddingInline = '8px';
-
-        document.body.style.overflowX = 'scroll';
         
         img.style.right = getComputedStyle(document.body).marginRight;
     }
@@ -54,9 +52,11 @@ function init() {
     })
 
     window.onresize = () => {
-        img.style.right =
-            getComputedStyle(document.body).marginRight;
-
+        if ( window.innerWidth >= img.width ) {
+            img.style.right =
+                getComputedStyle(document.body).marginRight;
+        }
+        
     }
 
     document.body.appendChild(img);
