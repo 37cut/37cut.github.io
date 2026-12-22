@@ -21,6 +21,8 @@ function init() {
         document.body.style.marginInline = 'auto';
         document.body.style.paddingInline = '8px';
 
+        document.body.style.overflow = 'scroll';
+        
         img.style.right = getComputedStyle(document.body).marginRight;
     }
     
