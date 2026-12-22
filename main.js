@@ -24,12 +24,10 @@ function setimageAnimation(img) {
         { transform: 'translateY(0)', offset: 1 }
     ]
 
-    const duration = [
-        { duration: 500, easing: 'ease-out' }
-    ]
-
+    const others = { duration: 500, easing: 'ease-out' }
+    
     Array.from(details).forEach(details => {
-        details.onclick = function () { img.animate( keyframes, duration ) }
+        details.onclick = function () { img.animate( keyframes, others ) }
     })
 
 }
