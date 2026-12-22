@@ -1,9 +1,4 @@
-function init() {
-    const img = document.createElement('img');
-    const details = document.getElementsByTagName('details');
-    
-    const mobile = /Mobile|Android|iPhone/i.test(navigator.userAgent);
-    
+function setimageProperties(img) {
     img.src = 'https://cutt37.is-a.dev/src/Loli';
     img.id = 'fixed-image';
 
@@ -15,6 +10,16 @@ function init() {
 
     img.style.height = '75vh';
     img.style.opacity = '0.8';
+
+}
+
+function init() {
+    const img = document.createElement('img');
+    const details = document.getElementsByTagName('details');
+    
+    const mobile = /Mobile|Android|iPhone/i.test(navigator.userAgent);
+
+    setimageProperties(img)
 
     if (!mobile) {
         document.body.style.maxWidth = '1024px';
