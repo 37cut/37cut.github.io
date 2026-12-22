@@ -44,7 +44,7 @@ function landscapeUI(img) {
 
 function portraitUI(img) {
     document.documentElement.style.zoom = "75%";
-    img.style.height = '85vh';
+    img.style.height = '80vh';
 
 }
 
