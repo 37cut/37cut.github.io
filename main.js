@@ -13,14 +13,36 @@ function setimageProperties(img) {
 
 }
 
+function setimageAnimation(img) {
+    const details = document.getElementsByTagName('details');
+    const keyframes = [
+        { transform: 'translateY(0)', offset: 0 },
+        { transform: 'translateY(-45px)', offset: .3 },
+        { transform: 'translateY(-60px)', offset: .6 },
+        { transform: 'translateY(-45px)', offset: .8 },
+        { transform: 'translateY(-20px)', offset: .9 },
+        { transform: 'translateY(0)', offset: 1 }
+    ]
+
+    const duration = [
+        { duration: 500, easing: 'ease-out' }
+    ]
+
+    Array.from(details).forEach(details => {
+        details.onclick = function () { img.animate( keyframes, duration ) }
+    })
+
+}
+
 function init() {
     const img = document.createElement('img');
-    const details = document.getElementsByTagName('details');
     
     const mobile = /Mobile|Android|iPhone/i.test(navigator.userAgent);
 
     setimageProperties(img)
+    setimageAnimation(img)
 
+    
     if (!mobile) {
         document.body.style.maxWidth = '1024px';
         document.body.style.marginInline = 'auto';
@@ -31,28 +53,6 @@ function init() {
         document.documentElement.style.zoom = "75%";
         img.style.height = '85vh';
     }
-
-    Array.from(details).forEach(details => {
-        details.onclick = function () {
-        img.animate(
-            [
-                { transform: 'translateY(0)', offset: 0 },
-                { transform: 'translateY(-45px)', offset: .3 },
-                { transform: 'translateY(-60px)', offset: .6 },
-                { transform: 'translateY(-45px)', offset: .8 },
-                { transform: 'translateY(-20px)', offset: .9 },
-                { transform: 'translateY(0)', offset: 1 }
-            ],
-
-            {
-                duration: 500,
-                easing: 'ease-out'
-            }
-
-        )
-
-        }
-    })
 
     window.onresize = function () {
         img.style.right =
