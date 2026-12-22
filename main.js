@@ -52,15 +52,9 @@ function init() {
     })
 
     window.onresize = () => {
-        if ( window.innerWidth >= img.width && window.innerHeight >= img.height ) {
-            img.style.right =
-                getComputedStyle(document.body).marginRight;
-        }
+        img.style.right =
+            getComputedStyle(document.body).marginRight;
 
-        else {
-            img.style.opacity = '0';
-        }
-        
     }
 
     document.body.appendChild(img);
