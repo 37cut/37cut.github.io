@@ -52,10 +52,8 @@ function init() {
     })
 
     window.onresize = () => {
-        if ( window.innerWidth >= img.width ) {
-            img.style.right =
-                getComputedStyle(document.body).marginRight;
-        }
+        img.style.right =
+            getComputedStyle(document.body).marginRight;
         
     }
 
