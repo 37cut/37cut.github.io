@@ -54,7 +54,7 @@ function init() {
         }
     })
 
-    window.onresize = () => {
+    window.onresize = function () {
         img.style.right =
             getComputedStyle(document.body).marginRight;
         
