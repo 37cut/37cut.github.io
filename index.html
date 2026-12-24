@@ -15,6 +15,15 @@
         margin-bottom: 8px;
     }
 
+    summary :: before {
+        content: "\25B6";
+        transition: transform 0.2s;
+    }
+    
+    details[open] summary :: before {
+        transform: rotate(90deg);
+    }
+    
     ._24 {
         font-size: 24px;
     }
